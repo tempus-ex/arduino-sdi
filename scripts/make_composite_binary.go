@@ -81,8 +81,8 @@ func main() {
 			for _, el := range arr {
 				el = strings.TrimSpace(el)
 				i, err := strconv.Atoi(el)
-				i_b := byte(i)
-				if el != "" && err == nil {
+				if el != "" && err == nil && i >= 0 && i <= 255 {
+					i_b := byte(i)
 					i_b = reverse(i_b)
 					outBuffer = append(outBuffer, i_b)
 				}
