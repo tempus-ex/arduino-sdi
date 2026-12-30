@@ -142,7 +142,11 @@ static int ReadTDO(int bit_count, int data, int inst)
 
   for (i = 0; i < bit_count; i++)
   {
-    record = record | (port_pin_get_input_level(TDO) << i);
+    /* The return value is 32 bits wide, but callers may shift out more
+       bits than that (jtagInit shifts 64). Keep shifting for the full
+       bit_count and only record the bits that fit. */
+    if (i < 32)
+      record = record | ((unsigned int)port_pin_get_input_level(TDO) << i);
 
     DriveSignal(
       TDI,
